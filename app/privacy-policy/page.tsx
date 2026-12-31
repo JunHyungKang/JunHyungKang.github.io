@@ -1,19 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "@/lib/pageMetadata";
 
-const siteUrl = 'https://junhyungkang.github.io';
-
-export const metadata: Metadata = {
-    title: 'Privacy Policy',
-    description: 'Privacy and cookie policy for JunHyung’s Tech Log.',
-    alternates: {
-        canonical: `${siteUrl}/privacy-policy`,
-    },
-};
+export const metadata = pageMetadata('/privacy-policy', 'Privacy Policy', 'Privacy and cookie policy for JunHyung’s Tech Log.');
 
 export default function PrivacyPolicy() {
     return (
-        <main className="min-h-screen bg-[#020617] text-slate-200 pt-32 pb-20 px-6">
-            <div className="max-w-4xl mx-auto prose prose-invert prose-a:text-blue-400 hover:prose-a:text-blue-300">
+        <main className="wrap pt-16">
+            <div className="max-w-4xl mx-auto prose reading">
                 <h1>Privacy Policy</h1>
                 <p>Last updated: July 18, 2026</p>
 

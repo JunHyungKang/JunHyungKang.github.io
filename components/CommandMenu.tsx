@@ -66,40 +66,40 @@ export default function CommandMenu({ posts, isOpen, setIsOpen }: CommandMenuPro
       }}
       className="fixed inset-0 z-50 m-0 h-screen max-h-none w-screen max-w-none bg-transparent open:flex items-start justify-center pt-[20vh] px-4 backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm"
     >
-      
-      <div className="relative w-full max-w-lg bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden ring-1 ring-white/10 animate-in fade-in zoom-in-95 duration-200">
+
+      <div className="relative w-full max-w-lg bg-[#faf8f1] border border-stone-300 rounded-xl shadow-2xl overflow-hidden ring-1 ring-white/10 animate-in fade-in zoom-in-95 duration-200">
         <Command label="Global Search" className="w-full">
-          <div className="flex items-center border-b border-slate-700 px-4">
-            <Search className="w-5 h-5 text-slate-400 mr-3" />
-            <Command.Input 
+          <div className="flex items-center border-b border-stone-300 px-4">
+            <Search className="w-5 h-5 text-stone-600 mr-3" />
+            <Command.Input
               ref={inputRef}
-              placeholder="Search articles..." 
-              className="w-full h-14 bg-transparent text-slate-200 placeholder:text-slate-500 focus:outline-none text-lg"
+              placeholder="제목이나 태그로 검색"
+              className="w-full h-14 bg-transparent text-stone-800 placeholder:text-stone-600 focus:outline-none text-lg"
             />
-            <button type="button" aria-label="검색 닫기" onClick={() => setIsOpen(false)} className="flex items-center gap-1 text-xs text-slate-400 font-medium">
-              <span className="bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">ESC</span>
+            <button type="button" aria-label="검색 닫기" onClick={() => setIsOpen(false)} className="flex items-center gap-1 text-xs text-stone-600 font-medium">
+              <span className="bg-stone-200 px-1.5 py-0.5 rounded border border-stone-300">ESC</span>
             </button>
           </div>
 
           <Command.List className="max-h-[60vh] overflow-y-auto p-2 scroll-py-2">
-            <Command.Empty className="py-6 text-center text-slate-500 text-sm">
-              No results found.
+            <Command.Empty className="py-6 text-center text-stone-600 text-sm">
+              일치하는 글이 없습니다.
             </Command.Empty>
 
             {posts.length > 0 && (
-              <Command.Group heading="Posts" className="text-xs font-medium text-slate-500 px-2 py-1.5 uppercase tracking-wider">
+              <Command.Group heading="글" className="text-xs font-medium text-stone-600 px-2 py-1.5 uppercase tracking-wider">
                 {posts.map((post) => (
                   <Command.Item
                     key={post.slug}
                     value={`${post.title} ${post.tags?.join(" ")} ${post.teaser}`}
                     onSelect={() => runCommand(() => router.push(`/posts/${post.slug}`))}
-                    className="flex items-center justify-between px-3 py-3 rounded-lg text-slate-300 aria-selected:bg-blue-600 aria-selected:text-white cursor-pointer group transition-colors"
+                    className="flex items-center justify-between px-3 py-3 rounded-lg text-stone-800 aria-selected:bg-blue-700 aria-selected:text-white cursor-pointer group transition-colors"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
-                      <FileText className="w-4 h-4 min-w-[1rem] text-slate-500 group-aria-selected:text-blue-200" />
+                      <FileText className="w-4 h-4 min-w-[1rem] text-stone-600 group-aria-selected:text-blue-200" />
                       <div className="flex flex-col truncate">
                         <span className="font-medium truncate">{post.title}</span>
-                        <span className="text-xs text-slate-500 group-aria-selected:text-blue-200 truncate">{post.date}</span>
+                        <span className="text-xs text-stone-600 group-aria-selected:text-blue-200 truncate">{post.date}</span>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 opacity-0 group-aria-selected:opacity-100 transition-opacity" />
@@ -108,44 +108,32 @@ export default function CommandMenu({ posts, isOpen, setIsOpen }: CommandMenuPro
               </Command.Group>
             )}
 
-            <Command.Group heading="Navigation" className="text-xs font-medium text-slate-500 px-2 py-1.5 uppercase tracking-wider mt-2">
+            <Command.Group heading="바로가기" className="text-xs font-medium text-stone-600 px-2 py-1.5 uppercase tracking-wider mt-2">
               <Command.Item
-                value="Home Page"
+                value="홈"
                 onSelect={() => runCommand(() => router.push("/"))}
-                className="flex items-center px-3 py-2.5 rounded-lg text-slate-300 aria-selected:bg-slate-800 aria-selected:text-white cursor-pointer transition-colors"
+                className="flex items-center px-3 py-2.5 rounded-lg text-stone-800 aria-selected:bg-blue-700 aria-selected:text-white cursor-pointer transition-colors"
               >
-                Go to Home
+                홈
               </Command.Item>
               <Command.Item
-                value="About Me"
+                value="소개"
                 onSelect={() => runCommand(() => router.push("/about"))}
-                className="flex items-center px-3 py-2.5 rounded-lg text-slate-300 aria-selected:bg-slate-800 aria-selected:text-white cursor-pointer transition-colors"
+                className="flex items-center px-3 py-2.5 rounded-lg text-stone-800 aria-selected:bg-blue-700 aria-selected:text-white cursor-pointer transition-colors"
               >
-                About Me
+                소개
               </Command.Item>
               <Command.Item
-                value="Projects"
+                value="프로젝트"
                 onSelect={() => runCommand(() => router.push("/projects"))}
-                className="flex items-center px-3 py-2.5 rounded-lg text-slate-300 aria-selected:bg-slate-800 aria-selected:text-white cursor-pointer transition-colors"
+                className="flex items-center px-3 py-2.5 rounded-lg text-stone-800 aria-selected:bg-blue-700 aria-selected:text-white cursor-pointer transition-colors"
               >
-                Projects
+                프로젝트
               </Command.Item>
             </Command.Group>
           </Command.List>
 
-          <div className="border-t border-slate-700 px-4 py-2.5 bg-slate-900/50 flex items-center justify-between">
-             <div className="text-xs text-slate-500">
-                <span className="font-medium text-slate-400">Pro tip:</span> Search by keywords or tags
-             </div>
-             <div className="flex items-center gap-3 text-xs text-slate-500">
-                <span className="flex items-center gap-1">
-                   Use <kbd className="bg-slate-800 px-1 py-0.5 rounded border border-slate-700">↑</kbd> <kbd className="bg-slate-800 px-1 py-0.5 rounded border border-slate-700">↓</kbd> to navigate
-                </span>
-                <span className="flex items-center gap-1">
-                   <kbd className="bg-slate-800 px-1 py-0.5 rounded border border-slate-700">↵</kbd> to select
-                </span>
-             </div>
-          </div>
+          <p className="border-t border-stone-200 px-5 py-3 text-xs text-stone-600">↑ ↓ 이동　↵ 열기　Esc 닫기</p>
         </Command>
       </div>
     </dialog>

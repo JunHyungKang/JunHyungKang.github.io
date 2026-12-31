@@ -118,26 +118,26 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
     };
 
     return (
-        <main className="min-h-screen bg-[#020617] text-slate-200 selection:bg-blue-500/30 pt-24 pb-20">
+        <main className="min-h-screen pt-14">
             {(postData.adsEnabled ?? !postData.noindex) && <GoogleAdSense pId="3166603343095810" />}
-            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 xl:grid-cols-4 gap-12">
+            <div className="wrap grid grid-cols-1 xl:grid-cols-4 gap-12">
 
                 {/* Main Content */}
-                <article className="xl:col-span-3 max-w-3xl mx-auto w-full">
+                <article className="xl:col-span-3 min-w-0 max-w-3xl mx-auto w-full">
                     <script
                         type="application/ld+json"
                         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                     />
-                    <nav aria-label="이동 경로" className="mb-6 text-sm text-slate-500">
-                        <Link href="/" className="hover:text-blue-400">홈</Link>
+                    <nav aria-label="이동 경로" className="mb-6 text-sm text-stone-600">
+                        <Link href="/" className="hover:text-blue-800">홈</Link>
                         <span aria-hidden="true" className="mx-2">/</span>
-                        <Link href="/posts" className="hover:text-blue-400">글</Link>
+                        <Link href="/posts" className="hover:text-blue-800">글</Link>
                     </nav>
 
                     <header className="mb-6">
-                        <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white leading-tight">{postData.title}</h1>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400 text-sm">
-                            <Link href="/about" rel="author" className="font-medium text-slate-300 hover:text-blue-400">
+                        <h1 className="headline">{postData.title}</h1>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-stone-600 text-sm">
+                            <Link href="/about" rel="author" className="font-medium text-stone-800 hover:text-blue-800">
                                 JunHyung Kang · AI Engineer
                             </Link>
                             <span aria-hidden="true">·</span>
@@ -161,7 +161,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                                     <Link
                                         key={topic.slug}
                                         href={`/topics/${topic.slug}`}
-                                        className="rounded-full border border-slate-700 bg-slate-900/60 px-3 py-1 text-xs text-blue-300 hover:border-blue-500/60 hover:text-blue-200"
+                                        className="text-sm text-blue-800 underline underline-offset-4 mr-3"
                                     >
                                         {topic.name}
                                     </Link>
@@ -171,35 +171,30 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                     </header>
 
                     <section
-                        className="prose prose-invert max-w-none text-slate-300 
-                        prose-headings:text-white prose-headings:font-bold prose-headings:scroll-mt-32
-                        prose-a:text-blue-400 hover:prose-a:text-blue-300 
-                        prose-strong:text-white 
-                        prose-code:text-blue-300 prose-code:bg-slate-900/50 prose-code:px-1 prose-code:rounded
-                        prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800"
+                        className="prose reading"
                         dangerouslySetInnerHTML={{ __html: postData.contentHtml || '' }}
                     />
 
                     {postData.noindex ? (
-                        <section className="mt-12 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-6" aria-labelledby="archive-note-heading">
-                            <p className="mb-2 text-xs font-semibold tracking-wider text-amber-300">ARCHIVE NOTE</p>
-                            <h2 id="archive-note-heading" className="text-lg font-bold text-white">이 글은 과거 기록으로 보관합니다</h2>
-                            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                        <section className="article-note" aria-labelledby="archive-note-heading">
+                            <p className="mb-2 text-xs font-semibold tracking-wider text-amber-900">ARCHIVE NOTE</p>
+                            <h2 id="archive-note-heading" className="text-lg font-bold text-stone-950">이 글은 과거 기록으로 보관합니다</h2>
+                            <p className="mt-3 text-sm leading-relaxed text-stone-600">
                                 검토가 필요한 과거 기록으로 검색 대상에서 제외했습니다. 현재 검증 기준은{' '}
-                                <Link href="/editorial-policy" className="text-blue-400 hover:text-blue-300">편집 원칙</Link>
+                                <Link href="/editorial-policy" className="text-blue-800 hover:text-blue-800">편집 원칙</Link>
                                 에서 확인할 수 있습니다.
                             </p>
                         </section>
                     ) : (
-                        <section className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/60 p-6" aria-labelledby="article-trust-heading">
-                            <p className="mb-2 text-xs font-semibold tracking-wider text-blue-400">ABOUT THIS ARTICLE</p>
-                            <h2 id="article-trust-heading" className="text-lg font-bold text-white">
+                        <section className="article-note" aria-labelledby="article-trust-heading">
+                            <p className="mb-2 text-xs font-semibold tracking-wider text-blue-800">ABOUT THIS ARTICLE</p>
+                            <h2 id="article-trust-heading" className="text-lg font-bold text-stone-950">
                                 이 글은 {postData.contentType}입니다
                             </h2>
-                            <p className="mt-3 leading-relaxed text-slate-300">{postData.evidence}</p>
-                            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                            <p className="mt-3 leading-relaxed text-stone-800">{postData.evidence}</p>
+                            <p className="mt-3 text-sm leading-relaxed text-stone-600">
                                 강준형이 작성하고 최종 사실·코드·출처를 검토했습니다. 공개 자료와 작성자의 직접 기여를 구분하는 기준은{' '}
-                                <Link href="/editorial-policy" className="text-blue-400 hover:text-blue-300">편집 원칙</Link>
+                                <Link href="/editorial-policy" className="text-blue-800 hover:text-blue-800">편집 원칙</Link>
                                 에서 확인할 수 있습니다.
                             </p>
                         </section>

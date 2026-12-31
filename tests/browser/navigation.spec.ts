@@ -110,3 +110,21 @@ test('legacy directory URLs serve a canonical redirect and fallback link', async
     expect(html).toContain(`href="https://junhyungkang.github.io${to}"`);
   }
 });
+
+test('portfolio links and reading layout fit narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'FastMCP 호환성 검증' }).click();
+  await expect(page.locator('#mcp')).toBeInViewport();
+  await expect(page.locator('#mcp a[href*="/examples/mcp-v2-fastmcp-migration"]')).toHaveCount(1);
+  await page.getByRole('link', { name: '마이그레이션 기록' }).click();
+  await expect(page.locator('article .prose')).toBeVisible();
+  for (const path of [null, '/', '/about', '/projects', '/topics', '/posts']) {
+    if (path) await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    const sharedUrl = await page.locator('meta[property="og:url"]').getAttribute('content');
+    expect(new URL(sharedUrl!).href).toBe(
+      await page.locator('link[rel="canonical"]').evaluate((link: HTMLLinkElement) => link.href)
+    );
+  }
+});
