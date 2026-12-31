@@ -31,8 +31,9 @@ export default function Navbar({ posts }: { posts: PostData[] }) {
         <nav className="wrap navigation" aria-label="주 메뉴" onKeyDown={e => {
           if (e.key === 'Escape') setMenu(false);
         }}>
-          <Link href="/" className="signature" onClick={() => setMenu(false)}>
-            <span aria-hidden="true" className="mark" />Junhyung Kang
+          <Link href="/" className="signature" aria-label="Junhyung Kang 홈" onClick={() => setMenu(false)}>
+            <span aria-hidden="true" className="mark" />
+            {path !== '/' && 'Junhyung Kang'}
           </Link>
           <div id="sections" className={menu ? 'sections expanded' : 'sections'}>
             {links.map(([url, label]) => (

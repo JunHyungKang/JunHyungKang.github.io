@@ -22,8 +22,9 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <header className="cover">
         <LeafShade strength={0.85} speed={0.8} opacity={0.22} />
-        <h1>AI 엔지니어 강준형입니다.</h1>
-        <p>아이유노글로벌에서 AIX 유닛을 이끌며<br />AI 에이전트로 사내 업무를 자동화합니다.</p>
+        <h1 lang="en">Junhyung Kang</h1>
+        <p className="role" lang="en">AIX Unit Lead at IYUNO Global</p>
+        <p>AI로 일하는 방식을 바꿉니다.</p>
         <Link href="/about">경력과 활동 <ArrowRight size={15} /></Link>
       </header>
       <div className="columns">

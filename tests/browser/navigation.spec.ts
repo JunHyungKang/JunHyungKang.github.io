@@ -150,7 +150,9 @@ test('home introduces the author and lists the newest article first without dupl
   const latest = await page.locator('main a[href^="/posts/"]').first().getAttribute('href');
   await page.goto('/');
   await expect(page.locator(`main a[href="${latest}"]`)).toHaveCount(1);
-  await expect(page.locator('main h1')).toContainText('강준형');
+  await expect(page.locator('main h1')).toHaveText('Junhyung Kang');
+  await expect(page.locator('main header')).toContainText('AI로 일하는 방식을 바꿉니다.');
+  await expect(page.getByRole('link', { name: 'Junhyung Kang 홈' })).toHaveAttribute('href', '/');
   await expect(page.locator('main header a')).toHaveAttribute('href', '/about');
   const headline = page.locator('main a[href^="/posts/"]').first();
   await expect(headline).toHaveAttribute('href', latest!);
