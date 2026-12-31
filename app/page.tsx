@@ -1,3 +1,4 @@
+import LeafShade from '@/components/LeafShade';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ArticleCard from '@/components/ArticleCard';
@@ -20,11 +21,11 @@ export default function Home() {
     <main className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <header className="cover">
+        <LeafShade strength={0.85} speed={0.8} opacity={0.22} />
         <div>
           <h1>Engineering <em>Notes</em><span>.</span></h1>
           <p>강준형의 기술 노트<br />AI 에이전트와 LLM을 만들며 겪은 문제와 실험을 기록합니다.</p>
         </div>
-
       </header>
       <div className="columns">
         <section>
