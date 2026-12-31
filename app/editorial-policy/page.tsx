@@ -1,15 +1,7 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from 'next/link';
 
-const siteUrl = 'https://junhyungkang.github.io';
-
-export const metadata: Metadata = {
-  title: '작성·검증 원칙',
-  description: '강준형의 AI 엔지니어링 블로그가 글의 직접 기여, 근거, 출처, AI 활용과 수정 이력을 다루는 기준입니다.',
-  alternates: {
-    canonical: `${siteUrl}/editorial-policy`,
-  },
-};
+export const metadata = pageMetadata('/editorial-policy', '작성·검증 원칙', '강준형의 AI 엔지니어링 블로그가 글의 직접 기여, 근거, 출처, AI 활용과 수정 이력을 다루는 기준입니다.');
 
 const principles = [
   {
@@ -32,45 +24,45 @@ const principles = [
 
 export default function EditorialPolicyPage() {
   return (
-    <main className="min-h-screen bg-[#020617] px-6 pb-20 pt-32 text-slate-200">
+    <main className="wrap pt-16">
       <article className="mx-auto max-w-3xl">
-        <header className="mb-12 border-b border-slate-800 pb-10">
-          <p className="mb-3 text-sm font-medium tracking-wider text-blue-400">EDITORIAL POLICY</p>
-          <h1 className="text-4xl font-bold text-white md:text-5xl">작성·검증 원칙</h1>
-          <p className="mt-5 text-lg leading-relaxed text-slate-400">
+        <header className="mb-12 border-b border-stone-300 pb-10">
+          <p className="mb-3 text-sm font-medium tracking-wider text-blue-800">EDITORIAL POLICY</p>
+          <h1 className="text-4xl font-bold text-stone-950 md:text-5xl">작성·검증 원칙</h1>
+          <p className="mt-5 text-lg leading-relaxed text-stone-600">
             이 블로그는 AI 엔지니어 강준형이 직접 구현하고 운영하며 얻은 판단을 공개적으로 검증 가능한 형태로 남기는 개인 기술 기록입니다.
           </p>
         </header>
 
         <div className="space-y-6">
           {principles.map((principle) => (
-            <section key={principle.title} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-              <h2 className="text-xl font-bold text-white">{principle.title}</h2>
-              <p className="mt-3 leading-relaxed text-slate-400">{principle.body}</p>
+            <section key={principle.title} className="border-t border-stone-300 pt-6">
+              <h2 className="text-xl font-bold text-stone-950">{principle.title}</h2>
+              <p className="mt-3 leading-relaxed text-stone-600">{principle.body}</p>
             </section>
           ))}
         </div>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-white">AI 도구 사용</h2>
-          <p className="mt-4 leading-relaxed text-slate-400">
+          <h2 className="text-2xl font-bold text-stone-950">AI 도구 사용</h2>
+          <p className="mt-4 leading-relaxed text-stone-600">
             자료 탐색, 글의 구조화, 코드 검토와 문장 교정에 AI 도구를 사용할 수 있습니다. 다만 글에 공개하는 사실, 코드, 수치, 출처와 최종 판단은 작성자가 직접 확인하고 책임집니다. AI가 실험을 수행했거나 결과 해석에 중요한 역할을 한 경우에는 본문에 그 범위와 방법을 설명합니다.
           </p>
         </section>
 
         <section className="mt-10">
-          <h2 className="text-2xl font-bold text-white">수정과 제보</h2>
-          <p className="mt-4 leading-relaxed text-slate-400">
+          <h2 className="text-2xl font-bold text-stone-950">수정과 제보</h2>
+          <p className="mt-4 leading-relaxed text-stone-600">
             사실 오류나 재현되지 않는 절차를 발견하면 내용을 수정하고, 의미가 달라진 글에는 수정일을 표시합니다. 정정이 필요하면{' '}
-            <a href="mailto:gogo0920007@gmail.com" className="text-blue-400 hover:text-blue-300">이메일</a>
+            <a href="mailto:gogo0920007@gmail.com" className="text-blue-800 hover:text-blue-800">이메일</a>
             로 알려주세요.
           </p>
         </section>
 
-        <div className="mt-12 flex flex-wrap gap-4 border-t border-slate-800 pt-8 text-sm">
-          <Link href="/about" className="font-medium text-blue-400 hover:text-blue-300">작성자 소개 →</Link>
-          <Link href="/posts" className="font-medium text-blue-400 hover:text-blue-300">공개 글 보기 →</Link>
-          <Link href="/privacy-policy" className="font-medium text-blue-400 hover:text-blue-300">개인정보처리방침 →</Link>
+        <div className="mt-12 flex flex-wrap gap-4 border-t border-stone-300 pt-8 text-sm">
+          <Link href="/about" className="font-medium text-blue-800 hover:text-blue-800">작성자 소개 →</Link>
+          <Link href="/posts" className="font-medium text-blue-800 hover:text-blue-800">공개 글 보기 →</Link>
+          <Link href="/privacy-policy" className="font-medium text-blue-800 hover:text-blue-800">개인정보처리방침 →</Link>
         </div>
       </article>
     </main>

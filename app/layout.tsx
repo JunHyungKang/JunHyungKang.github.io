@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getSortedPostsData } from "@/lib/posts";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://junhyungkang.github.io'),
@@ -76,7 +65,8 @@ export default function RootLayout({
         '@id': 'https://junhyungkang.github.io/about#person',
         name: 'JunHyung Kang',
         url: 'https://junhyungkang.github.io/about',
-        jobTitle: 'Generative AI Engineer',
+        jobTitle: 'AIX unit Team Leader',
+        worksFor: { '@type': 'Organization', name: 'IYUNO Global' },
         sameAs: [
           'https://github.com/JunHyungKang',
           'https://www.linkedin.com/in/junhyung-kang-071605106/',
@@ -97,7 +87,7 @@ export default function RootLayout({
   return (
     <html lang="ko" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#020617] text-slate-200 min-h-screen`}
+        className="antialiased min-h-screen"
         suppressHydrationWarning
       >
         <script

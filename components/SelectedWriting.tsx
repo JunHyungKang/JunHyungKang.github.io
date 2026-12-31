@@ -20,20 +20,20 @@ const articles = [
 
 export default function SelectedWriting() {
     return (
-        <section aria-labelledby="selected-writing-heading" className="my-12 rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8">
-            <h2 id="selected-writing-heading" className="text-2xl font-bold text-white mb-3">구현과 설계 기록</h2>
-            <p className="text-slate-400 leading-relaxed mb-6">직접 확인한 동작과 설계 과정에서 달라진 판단을 글로 남깁니다.</p>
-            <ul className="space-y-6">
+        <section aria-labelledby="selected-writing-heading">
+            <h2 id="selected-writing-heading">구현과 설계 기록</h2>
+            <p>직접 확인한 동작과 설계 과정에서 달라진 판단을 글로 남깁니다.</p>
+            <ul>
                 {articles.map(({ slug, title, description }) => (
                     <li key={slug}>
-                        <Link href={`/posts/${slug}`} className="font-medium text-blue-400 hover:text-blue-300 hover:underline">
+                        <Link href={`/posts/${slug}`}>
                             {title}
                         </Link>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-400">{description}</p>
+                        <p>{description}</p>
                     </li>
                 ))}
             </ul>
-            <Link href="/posts" className="inline-block mt-6 text-sm text-blue-400 hover:underline">전체 글 보기 →</Link>
+            <Link href="/posts">전체 글 보기 →</Link>
         </section>
     );
 }

@@ -1,27 +1,131 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --paper: #faf8f1;
+  --ink: #272621;
+  --muted: #69675e;
+  --line: #d7d3c8;
+  --blue: #234fcb;
+  --serif: Georgia, "Times New Roman", "AppleMyungjo", "Batang", serif;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -.014em;
 }
+::selection { background: #ffdf90; color: #161616 }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px }
+button { cursor: pointer }
+a, button { transition: color .18s }
+a:hover, button:hover, .sections [aria-current] { color: var(--blue) }
+.wrap { width: min(1120px,90%); margin-inline: auto }
+.navigation, .sections, .signature, .desktop-search, .colophon, .section-label,
+.section-label a, .topic-link, .byline, .links { display: flex; align-items: center }
+.navigation { height: 92px; gap: 42px; position: relative; z-index: 2; font-size: 15px }
+.signature { margin-right: auto; font: 25px var(--serif); letter-spacing: -.04em; gap: 12px }
+.mark { width: 32px; height: 27px; position: relative }
+.mark::before, .mark::after {
+  content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%;
+  background: #2456e6; mix-blend-mode: multiply;
+}
+.mark::after { right: 0; bottom: 0; background: #ffc641 }
+.sections { gap: 32px }
+.desktop-search { gap: 7px }
+kbd { font-size: 12px; color: #56554e }
+.mobile-action { display: none }
+.colophon { margin-top: 100px; padding: 32px 0 52px; border-top: 1px solid var(--line); gap: 22px; color: var(--muted); font-size: 13px; flex-wrap: wrap }
+.colophon span { margin-right: auto; font-family: var(--serif); font-size: 16px }
 
-html { scroll-behavior: smooth; }
-.prose :is(h2, h3) { scroll-margin-top: 7rem; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+/* Keep shadows behind the masthead and away from the reading column. */
+.cover::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; left: 0; width: 100%; height: 520px;
+  background: url('/images/shade.webp') top right / max(1150px, 100%) auto no-repeat;
+  opacity: .19; mask-image: linear-gradient(black 25%, transparent);
+}
+.cover { padding: 105px 0 100px }
+.cover h1, .journal h1 {
+  font: 400 clamp(58px,7.45vw,108px)/1.08 var(--serif);
+  letter-spacing: -.062em;
+}
+.cover h1 span { color: var(--blue) }
+.cover p { margin-top: 26px; line-height: 1.85; color: #524e46; font-size: 17px }
+.columns { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(235px, 1fr); gap: 8% }
+.columns aside section + section { margin-top: 56px }
+.section-label, .topic-link { justify-content: space-between; gap: 14px }
+.section-label { border-bottom: 1px solid var(--ink); padding-bottom: 14px }
+.section-label h2 { font-size: 19px; font-weight: 600; letter-spacing: -.04em }
+.section-label a { font-size: 14px; gap: 7px }
+.topic-link { border-bottom: 1px solid var(--line); padding: 18px 0 }
+.topic-link span, .topic-link svg { color: var(--muted); font-size: 14px; flex: none }
+.entry { display: grid; grid-template-columns: 95px 1fr auto; gap: 18px; padding: 30px 0; border-bottom: 1px solid var(--line) }
+.entry time { font: 13px/2.35 ui-monospace, monospace; color: var(--muted) }
+.entry svg { margin-top: 5px }
+.entry h2, .directory h2 { font-size: 22px; line-height: 1.45; font-weight: 600; letter-spacing: -.035em }
+.entry p, .directory p { color: #56544e; margin-top: 9px; line-height: 1.75 }
+.byline { color: var(--muted); font-size: 13px; margin-top: 13px; flex-wrap: wrap; gap: 6px 14px }
+.byline span:last-child { font-family: var(--serif); font-style: italic }
+
+.directory, .journal { max-width: 875px; padding-top: 65px }
+.directory h1, .headline { font-size: clamp(31px,4vw,47px); font-weight: 650; letter-spacing: -.047em; line-height: 1.32; margin-bottom: 22px; text-wrap: pretty }
+.directory small { font-size: 18px; color: var(--muted); font-weight: 400 }
+.directory > a:first-child { display: inline-block; margin-bottom: 22px }
+.directory > p, .directory .links { padding-bottom: 30px; border-bottom: 1px solid var(--ink) }
+.links { flex-wrap: wrap; gap: 12px 24px }
+.links a, .journal a, .reading a { color: var(--blue); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px }
+.journal { max-width: 780px; line-height: 1.85; font-size: 17px }
+.journal h1 { font-size: clamp(47px,7vw,84px); margin-bottom: 32px }
+.journal section { padding: 38px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px }
+.journal > .links { margin-bottom: 46px }
+.journal h2 { font-size: 25px; font-weight: 650; letter-spacing: -.04em; margin-bottom: 14px }
+.journal h3 { margin: 25px 0 4px; font-weight: 600; font-size: 19px }
+.journal p, .journal ul { margin-bottom: 16px; color: #45433d }
+.journal li + li { margin-top: 12px }
+.journal small { color: var(--muted); display: block; margin-bottom: 8px }
+
+.reading {
+  max-width: 100%; color: #34332f; font-size: 17px; line-height: 1.9;
+  --tw-prose-headings: var(--ink); --tw-prose-bold: var(--ink);
+  --tw-prose-bullets: #89867e; --tw-prose-quote-borders: #c1bdb3;
+}
+.reading :is(h2,h3,h4) { scroll-margin-top: 45px; line-height: 1.48; letter-spacing: -.035em }
+.reading :not(pre) > code { background: #ece9df; padding: .12em .25em; font-weight: 500 }
+.reading code::before, .reading code::after { content: none }
+.reading pre { background: #22252a; line-height: 1.7; word-break: normal }
+.reading table, .reading .katex-display { display: block; overflow-x: auto }
+.reading :is(td,th) { min-width: 7em }
+.reading blockquote { font-style: normal; font-weight: 400 }
+.reading img { margin-inline: auto }
+.article-note { margin-top: 55px; border-top: 1px solid var(--line); padding-top: 26px }
+
+@media (max-width: 900px) {
+  .columns { display: block }
+  .columns aside { margin-top: 54px }
+  .navigation, .sections { gap: 22px }
+}
+@media (max-width: 700px) {
+  .navigation { height: 74px; gap: 6px }
+  .signature { font-size: 21px; gap: 8px }
+  .mark { transform: scale(.85); transform-origin: left }
+  .mobile-action { display: grid; place-items: center; width: 40px; height: 44px }
+  .desktop-search, .sections { display: none }
+  .sections.expanded { display: flex; position: absolute; top: 100%; width: 100%; background: var(--paper); padding: 20px; justify-content: space-around; border-block: 1px solid var(--line); gap: 8px }
+  .cover { padding: 68px 0 62px }
+  .cover::before { background-size: 740px auto; background-position: 58% 0; height: 350px }
+  .cover h1 { font-size: 16vw; line-height: .98 }
+  .cover em { display: inline-block }
+  .cover p { text-wrap: balance; max-width: 315px; font-size: 15px }
+  .entry { grid-template-columns: 1fr auto; gap: 5px 8px; padding: 22px 0 }
+  .entry div { grid-column: 1/-1 }
+  .entry svg { grid-area: 1/2; width: 18px }
+  .entry h2 { font-size: 20px }
+  .entry p { font-size: 15px }
+  .directory, .journal { padding-top: 36px }
+  .reading, .journal { font-size: 16px }
+  .colophon { gap: 15px; margin-top: 56px }
+  .colophon span { width: 100% }
 }

@@ -37,9 +37,9 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
   if (headings.length === 0) return null;
 
   return (
-    <div className="hidden xl:block w-64 sticky top-32 h-[calc(100vh-8rem)] overflow-y-auto pl-4 border-l border-slate-800">
-      <h4 className="text-sm font-semibold text-slate-400 mb-4 uppercase tracking-wider">
-        On This Page
+    <div className="hidden xl:block w-64 sticky top-32 h-[calc(100vh-8rem)] overflow-y-auto pl-4 border-l border-stone-300">
+      <h4 className="text-sm font-semibold text-stone-600 mb-4 uppercase tracking-wider">
+        목차
       </h4>
       <nav className="flex flex-col space-y-3">
         {headings.map((heading) => (
@@ -49,8 +49,8 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
             onClick={() => setActiveId(heading.id)}
             className={`text-sm transition-colors duration-200 border-l-2 pl-4 -ml-[1.05rem] ${
               activeId === heading.id
-                ? "text-blue-400 border-blue-500 font-medium"
-                : "text-slate-500 border-transparent hover:text-slate-300 hover:border-slate-700"
+                ? "text-blue-800 border-blue-500 font-medium"
+                : "text-stone-600 border-transparent hover:text-stone-800 hover:border-stone-300"
             } ${heading.level === 3 ? "ml-4" : ""}`}
           >
             {heading.text}

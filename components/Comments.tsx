@@ -4,7 +4,7 @@ import Giscus from '@giscus/react';
 
 export default function Comments() {
     return (
-        <section className="mt-10 pt-10 border-t border-gray-200 dark:border-gray-700">
+        <section className="mt-10 pt-10 border-t border-gray-200">
             <Giscus
                 id="comments"
                 repo="JunHyungKang/JunHyungKang.github.io"
@@ -15,7 +15,7 @@ export default function Comments() {
                 reactionsEnabled="1"
                 emitMetadata="0"
                 inputPosition="bottom"
-                theme="preferred_color_scheme"
+                theme="light"
                 lang="ko"
                 loading="lazy"
             />
