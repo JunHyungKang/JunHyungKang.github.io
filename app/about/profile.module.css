@@ -41,7 +41,7 @@
 .content li p { font-size: 15px; margin-top: 4px }
 .content details { margin-top: 22px }
 .content summary { cursor: pointer; font-weight: 600; padding: 8px 0 }
-.content details li { font-size: 16px; word-break: normal }
+.papers li { font-size: 16px; word-break: normal }
 @media (max-width: 760px) {
   .profile { padding-top: 34px; font-size: 16px }
   .intro { padding-bottom: 32px }

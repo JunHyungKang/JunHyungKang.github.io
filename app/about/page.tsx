@@ -77,8 +77,7 @@ export default function About() {
             <p><strong>성균관대학교 일반대학원</strong> · 인공지능학과 공학석사<br />2019.09 — 2022.02</p>
             <p><strong>성균관대학교</strong> · 기계공학부 공학사<br />2006.03 — 2012.02</p>
             <p>대학원에서는 항공·위성 영상에서 물체를 탐지하는 방법을 연구했습니다. 학위 논문에서는 강화학습으로 학습 과정을 조정하는 시계열 예측 방법을 다뤘습니다.</p>
-            <details>
-              <summary>논문 목록</summary>
+            <div className={styles.papers}>
               <h3>제1저자</h3>
               <ul>
                   <li>
@@ -111,7 +110,7 @@ export default function About() {
                       <span>M.S. 학위 논문.</span> “Time series prediction with dynamic learning by reinforcement learning” (2022).
                   </li>
               </ul>
-            </details>
+            </div>
             <details>
               <summary>개발 도구와 자격</summary>
               <p>Python, LangChain, LangGraph, Transformers, PyTorch, TensorFlow, PEFT</p>

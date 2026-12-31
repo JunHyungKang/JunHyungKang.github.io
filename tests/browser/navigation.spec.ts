@@ -170,7 +170,8 @@ test('public profile navigation and research work on mobile', async ({ page }) =
     await link.click();
     await expect(main.locator(target!)).toBeInViewport();
   }
-  await main.getByText('논문 목록', { exact: true }).click();
+  await expect(main.getByRole('heading', { name: '제1저자' })).toBeVisible();
+  await expect(main.getByRole('heading', { name: '공동 저자' })).toBeVisible();
   await expect(main.getByRole('heading', { name: '학위 논문' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await expect(main.locator('a[href^="tel:"], a[href$=".pdf"]')).toHaveCount(0);
