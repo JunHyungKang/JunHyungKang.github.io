@@ -128,3 +128,19 @@ test('portfolio links and reading layout fit narrow screens', async ({ page }) =
     );
   }
 });
+
+test('the two canopy layers move and respect reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const layers = page.locator('[data-leaf-shade] canvas');
+  await expect(layers).toHaveCount(2);
+  await expect(layers.first()).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(layers.first()).toBeVisible();
+  for (const layer of await layers.all()) {
+    const pixels = () => layer.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+    const first = await pixels();
+    await expect.poll(async () => (await pixels()) !== first).toBe(true);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(layers.first()).toBeHidden();
+});

@@ -40,13 +40,6 @@ kbd { font-size: 12px; color: #56554e }
 .colophon { margin-top: 100px; padding: 32px 0 52px; border-top: 1px solid var(--line); gap: 22px; color: var(--muted); font-size: 13px; flex-wrap: wrap }
 .colophon span { margin-right: auto; font-family: var(--serif); font-size: 16px }
 
-/* Keep shadows behind the masthead and away from the reading column. */
-.cover::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  top: 0; left: 0; width: 100%; height: 520px;
-  background: url('/images/shade.webp') top right / max(1150px, 100%) auto no-repeat;
-  opacity: .19; mask-image: linear-gradient(black 25%, transparent);
-}
 .cover { padding: 105px 0 100px }
 .cover h1, .journal h1 {
   font: 400 clamp(58px,7.45vw,108px)/1.08 var(--serif);
@@ -115,7 +108,6 @@ kbd { font-size: 12px; color: #56554e }
   .desktop-search, .sections { display: none }
   .sections.expanded { display: flex; position: absolute; top: 100%; width: 100%; background: var(--paper); padding: 20px; justify-content: space-around; border-block: 1px solid var(--line); gap: 8px }
   .cover { padding: 68px 0 62px }
-  .cover::before { background-size: 740px auto; background-position: 58% 0; height: 350px }
   .cover h1 { font-size: 16vw; line-height: .98 }
   .cover em { display: inline-block }
   .cover p { text-wrap: balance; max-width: 315px; font-size: 15px }
