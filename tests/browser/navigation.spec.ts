@@ -159,3 +159,20 @@ test('home introduces the author and lists the newest article first without dupl
   await headline.click();
   await expect(page).toHaveURL(latest!);
 });
+
+test('public profile navigation and research work on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/about');
+  const main = page.getByRole('main');
+  const contents = main.getByRole('navigation', { name: '소개 목차' });
+  for (const link of await contents.getByRole('link').all()) {
+    const target = await link.getAttribute('href');
+    await link.click();
+    await expect(main.locator(target!)).toBeInViewport();
+  }
+  await main.getByText('논문 목록', { exact: true }).click();
+  await expect(main.getByRole('heading', { name: '학위 논문' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await expect(main.locator('a[href^="tel:"], a[href$=".pdf"]')).toHaveCount(0);
+  expect(await main.textContent()).not.toMatch(/010[- ]?\d{4}[- ]?\d{4}|\d+\s*(?:%|건|명|개 팀)/);
+});

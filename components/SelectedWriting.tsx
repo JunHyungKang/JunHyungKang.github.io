@@ -20,9 +20,8 @@ const articles = [
 
 export default function SelectedWriting() {
     return (
-        <section aria-labelledby="selected-writing-heading">
-            <h2 id="selected-writing-heading">구현과 설계 기록</h2>
-            <p>직접 확인한 동작과 설계 과정에서 달라진 판단을 글로 남깁니다.</p>
+        <section id="writing" aria-labelledby="selected-writing-heading">
+            <h2 id="selected-writing-heading">실험과 설계 기록</h2>
             <ul>
                 {articles.map(({ slug, title, description }) => (
                     <li key={slug}>
