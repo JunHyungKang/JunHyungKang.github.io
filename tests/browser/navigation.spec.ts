@@ -144,3 +144,14 @@ test('the two canopy layers move and respect reduced motion', async ({ page }) =
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(layers.first()).toBeHidden();
 });
+
+test('the cover links to the newest article once, including between title lines', async ({ page }) => {
+  await page.goto('/posts');
+  const latest = await page.locator('main a[href^="/posts/"]').first().getAttribute('href');
+  await page.goto('/');
+  await expect(page.locator(`main a[href="${latest}"]`)).toHaveCount(1);
+  const headline = page.locator('main h1 a');
+  await expect(headline).toHaveAttribute('href', latest!);
+  await headline.click();
+  await expect(page).toHaveURL(latest!);
+});
