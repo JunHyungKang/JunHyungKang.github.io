@@ -145,12 +145,14 @@ test('the two canopy layers move and respect reduced motion', async ({ page }) =
   await expect(layers.first()).toBeHidden();
 });
 
-test('the cover links to the newest article once, including between title lines', async ({ page }) => {
+test('home introduces the author and lists the newest article first without duplication', async ({ page }) => {
   await page.goto('/posts');
   const latest = await page.locator('main a[href^="/posts/"]').first().getAttribute('href');
   await page.goto('/');
   await expect(page.locator(`main a[href="${latest}"]`)).toHaveCount(1);
-  const headline = page.locator('main h1 a');
+  await expect(page.locator('main h1')).toContainText('강준형');
+  await expect(page.locator('main header a')).toHaveAttribute('href', '/about');
+  const headline = page.locator('main a[href^="/posts/"]').first();
   await expect(headline).toHaveAttribute('href', latest!);
   await headline.click();
   await expect(page).toHaveURL(latest!);

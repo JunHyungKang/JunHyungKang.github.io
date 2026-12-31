@@ -6,7 +6,7 @@ import { getSortedPostsData } from '@/lib/posts';
 import { topics, getPostsForTopic } from '@/lib/topics';
 
 export default function Home() {
-  const [latest, ...posts] = getSortedPostsData();
+  const posts = getSortedPostsData();
   const website = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -20,25 +20,19 @@ export default function Home() {
   return (
     <main className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
-      {latest && (
-        <header className="cover">
-          <LeafShade strength={0.85} speed={0.8} opacity={0.22} />
-          <div className="cover-meta">
-            <span>최신 글</span>
-            <time dateTime={latest.date}>{latest.date.replaceAll('-', '.')}</time>
-            {latest.readingTime && <span>{latest.readingTime}분 읽기</span>}
-          </div>
-          <h1><Link href={`/posts/${latest.slug}`}>{latest.title}</Link></h1>
-          {latest.teaser && <p>{latest.teaser}</p>}
-        </header>
-      )}
+      <header className="cover">
+        <LeafShade strength={0.85} speed={0.8} opacity={0.22} />
+        <h1>AI 엔지니어 강준형입니다.</h1>
+        <p>아이유노글로벌에서 AIX 유닛을 이끌며<br />AI 에이전트로 사내 업무를 자동화합니다.</p>
+        <Link href="/about">경력과 활동 <ArrowRight size={15} /></Link>
+      </header>
       <div className="columns">
         <section>
           <div className="section-label">
-            <h2>이전 글</h2>
+            <h2>최근 글</h2>
             <Link href="/posts">전체 글 보기 <ArrowRight size={15} /></Link>
           </div>
-          {posts.slice(0, 6).map(post => <ArticleCard key={post.slug} post={post} />)}
+          {posts.slice(0, 7).map(post => <ArticleCard key={post.slug} post={post} />)}
         </section>
         <aside>
           <section>
