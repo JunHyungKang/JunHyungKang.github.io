@@ -40,13 +40,21 @@ kbd { font-size: 12px; color: #56554e }
 .colophon { margin-top: 100px; padding: 32px 0 52px; border-top: 1px solid var(--line); gap: 22px; color: var(--muted); font-size: 13px; flex-wrap: wrap }
 .colophon span { margin-right: auto; font-family: var(--serif); font-size: 16px }
 
-.cover { padding: 105px 0 100px }
-.cover h1, .journal h1 {
-  font: 400 clamp(58px,7.45vw,108px)/1.08 var(--serif);
-  letter-spacing: -.062em;
+.cover { padding: 72px 0 84px }
+.cover-meta { display: flex; align-items: center; gap: 16px; font-size: 14px; color: #57544d }
+.cover-meta span:first-child { font-weight: 600; color: var(--blue) }
+.cover-meta time { font: 13px ui-monospace, monospace }
+.cover h1 {
+  max-width: 790px; margin: 20px 0;
+  font: 500 clamp(36px, 4.1vw, 54px)/1.32 var(--serif);
+  letter-spacing: -.045em; text-wrap: balance;
 }
-.cover h1 span { color: var(--blue) }
-.cover p { margin-top: 26px; line-height: 1.85; color: #524e46; font-size: 17px }
+.cover h1 a { display: block }
+.cover p { max-width: 645px; line-height: 1.8; color: #524e46; font-size: 17px; text-wrap: pretty }
+.journal h1 {
+  font: 400 clamp(47px,7vw,84px)/1.08 var(--serif);
+  letter-spacing: -.062em; margin-bottom: 32px;
+}
 .columns { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(235px, 1fr); gap: 8% }
 .columns aside section + section { margin-top: 56px }
 .section-label, .topic-link { justify-content: space-between; gap: 14px }
@@ -71,7 +79,7 @@ kbd { font-size: 12px; color: #56554e }
 .links { flex-wrap: wrap; gap: 12px 24px }
 .links a, .journal a, .reading a { color: var(--blue); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px }
 .journal { max-width: 780px; line-height: 1.85; font-size: 17px }
-.journal h1 { font-size: clamp(47px,7vw,84px); margin-bottom: 32px }
+
 .journal section { padding: 38px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px }
 .journal > .links { margin-bottom: 46px }
 .journal h2 { font-size: 25px; font-weight: 650; letter-spacing: -.04em; margin-bottom: 14px }
@@ -107,10 +115,9 @@ kbd { font-size: 12px; color: #56554e }
   .mobile-action { display: grid; place-items: center; width: 40px; height: 44px }
   .desktop-search, .sections { display: none }
   .sections.expanded { display: flex; position: absolute; top: 100%; width: 100%; background: var(--paper); padding: 20px; justify-content: space-around; border-block: 1px solid var(--line); gap: 8px }
-  .cover { padding: 68px 0 62px }
-  .cover h1 { font-size: 16vw; line-height: .98 }
-  .cover em { display: inline-block }
-  .cover p { text-wrap: balance; max-width: 315px; font-size: 15px }
+  .cover { padding: 48px 0 56px }
+  .cover h1 { font-size: clamp(28px, 8vw, 36px); margin: 16px 0 }
+  .cover p { font-size: 15px }
   .entry { grid-template-columns: 1fr auto; gap: 5px 8px; padding: 22px 0 }
   .entry div { grid-column: 1/-1 }
   .entry svg { grid-area: 1/2; width: 18px }
